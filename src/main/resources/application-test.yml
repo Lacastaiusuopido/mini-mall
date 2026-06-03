@@ -1,0 +1,9 @@
+spring:
+  profiles:
+    active: test
+  main:
+    banner-mode: off
+
+app:
+  rocketmq:
+    enabled: false

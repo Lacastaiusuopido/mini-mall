@@ -1,0 +1,31 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: mini-mall
+  profiles:
+    active: local
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      timeout: 2s
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+app:
+  rocketmq:
+    enabled: false
+    namesrv-addr: 127.0.0.1:9876
+    producer-group: mini-mall-order-producer-group
+    order-topic: ORDER_EVENT_TOPIC
+    order-created-tag: ORDER_CREATED
+    order-created-consumer-group: order-created-consumer-group
